@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    {
+      const theme = localStorage.getItem('theme');
+      if (theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+        if (metaColorScheme) metaColorScheme.content = theme;
+      }
+    }
+  </script>
+  <title>Connexion – Sell4You Affiliation</title>
+  <meta name="description" content="Connectez-vous à votre espace Sell4You Affiliation pour gérer votre activité de freelance en relation client.">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Login Page Layout ── */
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 24px 80px;
+      background: var(--bg-alt);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative blurred gradient orbs */
+    .login-page::before,
+    .login-page::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .login-page::before {
+      width: 420px;
+      height: 420px;
+      background: var(--primary);
+      top: -120px;
+      right: -80px;
+    }
+    .login-page::after {
+      width: 340px;
+      height: 340px;
+      background: var(--coral);
+      bottom: -100px;
+      left: -60px;
+    }
+
+    /* ── Card ── */
+    .login-card {
+      max-width: 460px;
+      width: 100%;
+      padding: 48px 40px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      z-index: 1;
+      animation: cardSlideUp 0.6s ease-out;
+    }
+
+    @keyframes cardSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-card .card-logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .login-card .card-logo img {
+      height: 55px;
+      transition: transform 0.3s ease;
+    }
+    .login-card .card-logo img:hover {
+      transform: scale(1.06) rotate(2deg);
+    }
+
+    .login-card h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .login-card .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    /* ── Form Controls ── */
+    .login-form .form-group {
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .login-form label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 7px;
+    }
+
+    .login-form label .required {
+      color: var(--coral);
+      margin-left: 2px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper i.field-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      font-size: 0.95rem;
+      transition: color 0.3s;
+      pointer-events: none;
+    }
+
+    .login-form input[type="email"],
+    .login-form input[type="password"],
+    .login-form input[type="text"] {
+      width: 100%;
+      padding: 14px 16px 14px 44px;
+      background: var(--bg-alt);
+      border: 2px solid transparent;
+      border-radius: var(--radius-sm);
+      color: var(--text-dark);
+      font-family: var(--font);
+      font-size: 0.94rem;
+      transition: all var(--transition);
+    }
+
+    .login-form input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 4px rgba(50, 89, 247, 0.08);
+    }
+
+    .login-form input:focus ~ i.field-icon,
+    .login-form input:not(:placeholder-shown) ~ i.field-icon {
+      color: var(--primary);
+    }
+
+    /* Toggle password visibility */
+    .toggle-password {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+    .toggle-password:hover {
+      color: var(--primary);
+    }
+
+    /* Validation error */
+    .form-group.has-error input {
+      border-color: var(--coral);
+      background: rgba(255, 107, 95, 0.04);
+    }
+    .form-group.has-error label {
+      color: var(--coral);
+    }
+    .form-group.has-error i.field-icon {
+      color: var(--coral);
+    }
+    .form-error {
+      display: none;
+      color: var(--coral);
+      font-size: 0.78rem;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+    .form-group.has-error .form-error {
+      display: block;
+      animation: shakeX 0.35s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+
+    /* ── Options Row (Remember + Forgot) ── */
+    .options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    /* Custom checkbox */
+    .remember-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--text-body);
+      user-select: none;
+    }
+
+    .remember-label input {
+      display: none;
+    }
+
+    .custom-checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid rgba(0, 0, 0, 0.12);
+      background: var(--bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .custom-checkbox i {
+      font-size: 0.65rem;
+      color: #fff;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.2s ease;
+    }
+
+    .remember-label input:checked + .custom-checkbox {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .remember-label input:checked + .custom-checkbox i {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .forgot-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .forgot-link:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    /* ── Submit Button ── */
+    .login-btn {
+      width: 100%;
+      padding: 15px 36px;
+      border-radius: 50px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(50, 89, 247, 0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .login-btn:hover::after {
+      left: 100%;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(50, 89, 247, 0.4);
+      filter: brightness(1.06);
+    }
+
+    .login-btn:active {
+      transform: translateY(0);
+    }
+
+    .login-btn .btn-spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    .login-btn.loading .btn-text { display: none; }
+    .login-btn.loading .btn-spinner { display: inline-block; }
+    .login-btn.loading { pointer-events: none; opacity: 0.85; }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ── Divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 28px 0;
+      gap: 16px;
+    }
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+    [data-theme="dark"] .divider::before,
+    [data-theme="dark"] .divider::after {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .divider span {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ── Register CTA ── */
+    .register-cta {
+      text-align: center;
+    }
+
+    .register-cta p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .register-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 32px;
+      border-radius: 50px;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .register-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(50, 89, 247, 0.25);
+    }
+
+    /* ── Back link ── */
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 24px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover {
+      color: var(--primary);
+    }
+
+    /* ── Success State ── */
+    .login-success {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+      animation: fadeInSuccess 0.5s ease;
+    }
+    .login-success.show { display: block; }
+
+    @keyframes fadeInSuccess {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+      animation: bounceIn 0.6s ease;
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0); }
+      60% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    .success-icon i {
+      font-size: 2rem;
+      color: #fff;
+    }
+
+    .login-success h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .login-success p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 520px) {
+      .login-card {
+        padding: 36px 22px;
+      }
+      .login-card h1 {
+        font-size: 1.4rem;
+      }
+      .options-row {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header scrolled">
+    <div class="container">
+      <a href="index.html" class="header-logo"><img src="logo.png" alt="Sell4You" width="160" height="50"></a>
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <nav class="nav-links" style="margin-right: 0;"><a href="index.html">← Retour au site</a></nav>
+        <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="login-page">
+    <div class="login-card">
+
+      <!-- Login Form Content -->
+      <div id="loginFormContent">
+        <div class="card-logo">
+          <img src="logo.png" alt="Sell4You Logo">
+        </div>
+        <h1><i class="fas fa-sign-in-alt" style="color: var(--primary);"></i> Connexion</h1>
+        <p class="subtitle">Accédez à votre espace freelance et gérez votre activité en toute simplicité.</p>
+
+        <form id="loginForm" class="login-form" novalidate>
+          <!-- Email -->
+          <div class="form-group" id="emailGroup">
+            <label for="loginEmail">Adresse email <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <input type="email" id="loginEmail" name="email" placeholder="votre@email.com" required autocomplete="email">
+              <i class="fas fa-envelope field-icon"></i>
+            </div>
+            <div class="form-error" id="emailError">Veuillez entrer une adresse email valide.</div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group" id="passwordGroup">
+            <label for="loginPassword">Mot de passe <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <input type="password" id="loginPassword" name="password" placeholder="••••••••" required autocomplete="current-password">
+              <i class="fas fa-lock field-icon"></i>
+              <button type="button" class="toggle-password" id="togglePassword" aria-label="Afficher le mot de passe">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div class="form-error" id="passwordError">Le mot de passe est requis.</div>
+          </div>
+
+          <!-- Options Row -->
+          <div class="options-row">
+            <label class="remember-label" for="rememberMe">
+              <input type="checkbox" id="rememberMe" name="remember">
+              <span class="custom-checkbox"><i class="fas fa-check"></i></span>
+              Se souvenir de moi
+            </label>
+            <a href="#" class="forgot-link">Mot de passe oublié ?</a>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="login-btn" id="loginBtn">
+            <span class="btn-text"><i class="fas fa-arrow-right-to-bracket"></i> Se connecter</span>
+            <span class="btn-spinner"></span>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="divider">
+          <span>Pas encore de compte ?</span>
+        </div>
+
+        <!-- Register CTA -->
+        <div class="register-cta">
+          <p>Rejoignez la communauté Sell4You et commencez à gagner dès aujourd'hui.</p>
+          <a href="register.html" class="register-btn"><i class="fas fa-user-plus"></i> Créer un compte</a>
+        </div>
+      </div>
+
+      <!-- Success State (hidden by default) -->
+      <div class="login-success" id="loginSuccess">
+        <div class="success-icon"><i class="fas fa-check"></i></div>
+        <h2>Connexion réussie !</h2>
+        <p>Vous allez être redirigé vers votre tableau de bord...</p>
+      </div>
+
+      <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Retour à l'accueil</a>
+    </div>
+  </main>
+
+  <script>
+    // ── Theme Toggle ──
+    (() => {
+      const toggle = document.getElementById('themeToggle');
+      if (!toggle) return;
+      const icon = toggle.querySelector('i');
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+      function applyIcon(theme) {
+        icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+      }
+      applyIcon(current);
+
+      toggle.addEventListener('click', () => {
+        const next = (html.getAttribute('data-theme') || current) === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        const metaCS = document.querySelector('meta[name="color-scheme"]');
+        if (metaCS) metaCS.content = next;
+        applyIcon(next);
+      });
+    })();
+
+    // ── Password Toggle ──
+    (() => {
+      const btn = document.getElementById('togglePassword');
+      const input = document.getElementById('loginPassword');
+      btn.addEventListener('click', () => {
+        const showing = input.type === 'text';
+        input.type = showing ? 'password' : 'text';
+        btn.querySelector('i').className = showing ? 'fas fa-eye' : 'fas fa-eye-slash';
+      });
+    })();
+
+    // ── Form Validation & Submit ──
+    (() => {
+      const form = document.getElementById('loginForm');
+      const emailInput = document.getElementById('loginEmail');
+      const passwordInput = document.getElementById('loginPassword');
+      const emailGroup = document.getElementById('emailGroup');
+      const passwordGroup = document.getElementById('passwordGroup');
+      const loginBtn = document.getElementById('loginBtn');
+
+      function clearErrors() {
+        emailGroup.classList.remove('has-error');
+        passwordGroup.classList.remove('has-error');
+      }
+
+      // Clear error on typing
+      emailInput.addEventListener('input', () => emailGroup.classList.remove('has-error'));
+      passwordInput.addEventListener('input', () => passwordGroup.classList.remove('has-error'));
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearErrors();
+        let valid = true;
+        const email = emailInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        // Validate email
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          emailGroup.classList.add('has-error');
+          valid = false;
+        }
+
+        // Validate password
+        if (!password) {
+          passwordGroup.classList.add('has-error');
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        // Simulate login
+        loginBtn.classList.add('loading');
+
+        setTimeout(() => {
+          loginBtn.classList.remove('loading');
+          document.getElementById('loginFormContent').style.display = 'none';
+          const success = document.getElementById('loginSuccess');
+          success.classList.add('show');
+        }, 1500);
+      });
+    })();
+  </script>
+</body>
+</html>
