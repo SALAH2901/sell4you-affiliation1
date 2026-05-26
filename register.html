@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    {
+      const theme = localStorage.getItem('theme');
+      if (theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+        if (metaColorScheme) metaColorScheme.content = theme;
+      }
+    }
+  </script>
+  <title>Inscription – Sell4You Affiliation</title>
+  <meta name="description" content="Inscrivez-vous sur Sell4You et commencez votre carrière de freelance en relation client.">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .register-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 24px 80px;
+      background: var(--bg-alt);
+    }
+    
+    .register-card {
+      max-width: 680px;
+      width: 100%;
+      padding: 40px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      transition: all 0.3s ease;
+    }
+    
+    .register-card h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .register-card .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      font-size: 0.92rem;
+    }
+    
+    /* Step progress indicator */
+    .steps-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 35px;
+      position: relative;
+    }
+    
+    .step-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+    }
+    
+    .step-number {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-alt);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 2px solid transparent;
+      transition: all var(--transition);
+    }
+    
+    .step-indicator.active .step-number {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 0 0 4px rgba(50, 89, 247, 0.15);
+    }
+    
+    .step-indicator.completed .step-number {
+      background: #10b981;
+      color: #fff;
+    }
+    
+    .step-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-top: 8px;
+      transition: color var(--transition);
+    }
+    
+    .step-indicator.active .step-label {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    
+    .step-indicator.completed .step-label {
+      color: #10b981;
+    }
+    
+    .step-line {
+      height: 3px;
+      background: var(--bg-alt);
+      flex-grow: 1;
+      margin: 0 -15px;
+      transform: translateY(-23px);
+      z-index: 1;
+      transition: background var(--transition);
+    }
+    
+    .step-line.completed {
+      background: #10b981;
+    }
+    
+    .step-line.active {
+      background: var(--primary-light);
+    }
+    
+    /* Form sections */
+    .form-step {
+      display: none;
+    }
+    
+    .form-step.active {
+      display: block;
+      animation: stepFadeIn 0.4s ease-in-out;
+    }
+    
+    @keyframes stepFadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .step-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      padding-bottom: 8px;
+    }
+    
+    .step-desc {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 24px;
+    }
+    
+    .register-card .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    @media (max-width: 580px) {
+      .register-card .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .register-card {
+        padding: 30px 20px;
+      }
+      .step-line {
+        transform: translateY(-20px);
+      }
+    }
+    
+    .register-card .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 24px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    
+    .register-card .back-link:hover {
+      color: var(--primary);
+    }
+    
+    /* Required marker */
+    .required {
+      color: var(--coral);
+      margin-left: 2px;
+      font-weight: bold;
+    }
+    
+    /* Error message styling */
+    .error-msg {
+      display: none;
+      color: var(--coral);
+      font-size: 0.78rem;
+      margin-top: 5px;
+      font-weight: 500;
+    }
+    
+    /* Grid layout for checkbox & radio buttons */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+    
+    @media (max-width: 480px) {
+      .checkbox-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Custom Checkbox styles */
+    .checkbox-container {
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-left: 32px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      user-select: none;
+      color: var(--text-body);
+      min-height: 22px;
+    }
+    
+    .checkbox-container input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      height: 0;
+      width: 0;
+    }
+    
+    .checkbox-checkmark {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 20px;
+      width: 20px;
+      background-color: var(--bg-alt);
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      transition: all 0.2s ease;
+    }
+    
+    .checkbox-container:hover input ~ .checkbox-checkmark {
+      background-color: rgba(50, 89, 247, 0.05);
+      border-color: var(--primary-light);
+    }
+    
+    .checkbox-container input:checked ~ .checkbox-checkmark {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+    
+    .checkbox-checkmark:after {
+      content: "";
+      position: absolute;
+      display: none;
+    }
+    
+    .checkbox-container input:checked ~ .checkbox-checkmark:after {
+      display: block;
+    }
+    
+    .checkbox-container .checkbox-checkmark:after {
+      left: 7px;
+      top: 3px;
+      width: 5px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    
+    /* Custom Radio Group & Buttons */
+    .radio-group {
+      display: flex;
+      gap: 24px;
+      margin-top: 10px;
+    }
+    
+    .radio-container {
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-left: 28px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      user-select: none;
+      color: var(--text-body);
+    }
+    
+    .radio-container input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      height: 0;
+      width: 0;
+    }
+    
+    .radio-checkmark {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 20px;
+      width: 20px;
+      background-color: var(--bg-alt);
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      transition: all 0.2s ease;
+    }
+    
+    .radio-container:hover input ~ .radio-checkmark {
+      background-color: rgba(50, 89, 247, 0.05);
+      border-color: var(--primary-light);
+    }
+    
+    .radio-container input:checked ~ .radio-checkmark {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+    
+    .radio-checkmark:after {
+      content: "";
+      position: absolute;
+      display: none;
+    }
+    
+    .radio-container input:checked ~ .radio-checkmark:after {
+      display: block;
+    }
+    
+    .radio-container .radio-checkmark:after {
+      top: 6px;
+      left: 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: white;
+    }
+    
+    /* Navigation buttons for steps */
+    .form-navigation {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 35px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      padding-top: 24px;
+    }
+    
+    .form-navigation .btn {
+      flex: 1;
+      padding: 14px 28px;
+      font-size: 0.95rem;
+      justify-content: center;
+    }
+    
+    .form-navigation .btn-prev {
+      background: var(--bg-alt);
+      color: var(--text-dark);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .form-navigation .btn-prev:hover {
+      background: rgba(0, 0, 0, 0.06);
+      transform: translateY(-2px);
+    }
+    
+    .form-label-bold {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    
+    /* Dynamic Experience field panel styling */
+    #experienceFields {
+      background: rgba(50, 89, 247, 0.02);
+      border: 1px solid rgba(50, 89, 247, 0.08);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      margin-top: 18px;
+      animation: slideDown 0.3s ease-out;
+    }
+    
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="header scrolled">
+    <div class="container">
+      <a href="index.html" class="header-logo"><img src="logo.png" alt="Sell4You" width="160" height="50"></a>
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <nav class="nav-links" style="margin-right: 0;"><a href="index.html">← Retour au site</a></nav>
+        <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  
+  <main class="register-page">
+    <div class="register-card">
+      <div id="registerCardContent">
+        <h1><i class="fas fa-user-plus" style="color:var(--primary);"></i>Inscription</h1>
+        <p class="subtitle">Remplir ce formulaire ne prend que 2 minutes. C'est le premier pas pour libérer votre potentiel.</p>
+        
+        <!-- Step progress indicator -->
+        <div class="steps-progress">
+          <div class="step-indicator active" data-step="1">
+            <span class="step-number">1</span>
+            <span class="step-label">Profil</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-indicator" data-step="2">
+            <span class="step-number">2</span>
+            <span class="step-label">Expérience</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-indicator" data-step="3">
+            <span class="step-number">3</span>
+            <span class="step-label">Matériel</span>
+          </div>
+        </div>
+
+        <form class="contact-form" id="registerForm" novalidate>
+          
+          <!-- Étape 1 : Informations Personnelles -->
+          <div class="form-step active" id="step1">
+            <h2 class="step-title">Informations Personnelles</h2>
+            <p class="step-desc">Veuillez renseigner vos coordonnées de contact.</p>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="p">Prénom <span class="required">*</span></label>
+                <input type="text" id="p" name="prenom" placeholder="Ex: Yassine" required>
+                <span class="error-msg" id="pp">Veuillez entrer votre prénom.</span>
+              </div>
+              <div class="form-group">
+                <label for="n">Nom de famille <span class="required">*</span></label>
+                <input type="text" id="n" name="nom" placeholder="Ex: Alaoui" required>
+                <span class="error-msg" id="np">Veuillez entrer votre nom de famille.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="t">Téléphone <span class="required">*</span></label>
+                <input type="tel" id="t" name="phone" placeholder="Ex: 06 12 34 56 78" required>
+                <span class="error-msg" id="tp">Veuillez entrer votre numéro de téléphone.</span>
+              </div>
+              <div class="form-group">
+                <label for="e">Email <span class="required">*</span></label>
+                <input type="email" id="e" name="email" placeholder="Ex: yassine@email.com" required>
+                <span class="error-msg" id="ep">Veuillez entrer une adresse email valide.</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="a">Adresse <span class="required">*</span></label>
+              <input type="text" id="a" name="adresse" placeholder="Ex: 12 Rue de Meknès" required>
+              <span class="error-msg" id="ap">Veuillez entrer votre adresse.</span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pss">Code postal <span class="required">*</span></label>
+                <input type="text" id="pss" name="postal" placeholder="Ex: 50000" required>
+                <span class="error-msg" id="psp">Veuillez entrer votre code postal.</span>
+              </div>
+              <div class="form-group">
+                <label for="v">Ville <span class="required">*</span></label>
+                <input type="text" id="v" name="ville" placeholder="Ex: Meknès" required>
+                <span class="error-msg" id="vp">Veuillez entrer votre ville.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Étape 2 : Expérience Professionnelle -->
+          <div class="form-step" id="step2">
+            <h2 class="step-title">Expérience Professionnelle</h2>
+            <p class="step-desc">Parlez-nous de vos compétences et de votre parcours.</p>
+
+            <div class="form-group">
+              <label for="experienceSelect">As-tu une expérience en centre d’appel ? <span class="required">*</span></label>
+              <select name="experienceSelect" id="experienceSelect" required>
+                <option value="">Choisir...</option>
+                <option value="oui">Oui</option>
+                <option value="non">Non</option>
+              </select>
+              <span class="error-msg" id="expp">Veuillez sélectionner une option.</span>
+            </div>
+
+            <div id="experienceFields" style="display: none;">
+              <div class="form-group">
+                <label for="years">Nombre d’années d’expérience</label>
+                <select name="years" id="years">
+                  <option value="1">0 - 1 an</option>
+                  <option value="2">1 - 2 ans</option>
+                  <option value="3">3 - 5 ans</option>
+                  <option value="4">+5 ans</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label-bold">Dans quelles campagnes avez-vous déjà travaillé ?</label>
+                <div class="checkbox-grid">
+                  <label class="checkbox-container">
+                    <input type="checkbox" name="campagnes[]" id="energy" value="energy">
+                    <span class="checkbox-checkmark"></span>
+                    Énergie
+                  </label>
+                  <label class="checkbox-container">
+                    <input type="checkbox" name="campagnes[]" id="orange" value="orange">
+                    <span class="checkbox-checkmark"></span>
+                    Orange
+                  </label>
+                  <label class="checkbox-container">
+                    <input type="checkbox" name="campagnes[]" id="assurance" value="assurance">
+                    <span class="checkbox-checkmark"></span>
+                    Assurance
+                  </label>
+                  <label class="checkbox-container">
+                    <input type="checkbox" name="campagnes[]" id="btob" value="btob">
+                    <span class="checkbox-checkmark"></span>
+                    B2B
+                  </label>
+                  <label class="checkbox-container">
+                    <input type="checkbox" name="campagnes[]" id="reservation" value="reservation">
+                    <span class="checkbox-checkmark"></span>
+                    Réservation d’essai
+                  </label>
+                  <label class="checkbox-container">
+                    <input type="checkbox" name="campagnes[]" id="cpf" value="cpf">
+                    <span class="checkbox-checkmark"></span>
+                    CPF
+                  </label>
+                  <label class="checkbox-container">
+                    <input type="checkbox" name="campagnes[]" id="mutuelle" value="mutuelle">
+                    <span class="checkbox-checkmark"></span>
+                    Mutuelle
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label-bold">Domaine d’expérience</label>
+                <div class="checkbox-grid">
+                  <label class="checkbox-container">
+                    <input type="checkbox" name="domaine[]" value="Service-Client">
+                    <span class="checkbox-checkmark"></span>
+                    Service Client
+                  </label>
+                  <label class="checkbox-container">
+                    <input type="checkbox" name="domaine[]" value="Vente">
+                    <span class="checkbox-checkmark"></span>
+                    Vente
+                  </label>
+                  <label class="checkbox-container">
+                    <input type="checkbox" name="domaine[]" value="Support-Technique">
+                    <span class="checkbox-checkmark"></span>
+                    Support Technique
+                  </label>
+                  <label class="checkbox-container">
+                    <input type="checkbox" name="domaine[]" value="Téléprospection">
+                    <span class="checkbox-checkmark"></span>
+                    Téléprospection
+                  </label>
+                  <label class="checkbox-container">
+                    <input type="checkbox" name="domaine[]" value="Recouvrement">
+                    <span class="checkbox-checkmark"></span>
+                    Recouvrement
+                  </label>
+                  <label class="checkbox-container">
+                    <input type="checkbox" name="domaine[]" value="Back-Office">
+                    <span class="checkbox-checkmark"></span>
+                    Back Office
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="societe">Dernière société</label>
+                <input type="text" name="societe" id="societe" placeholder="Nom de la société">
+              </div>
+
+              <div class="form-group">
+                <label for="description">Décris ton expérience</label>
+                <textarea name="description" id="description" rows="4" placeholder="Parle-nous de ton expérience..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Étape 3 : Équipement & Connexion -->
+          <div class="form-step" id="step3">
+            <h2 class="step-title">Configuration Technique</h2>
+            <p class="step-desc">Afin de travailler à distance, veuillez préciser votre configuration.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pc_type">Type d’ordinateur <span class="required">*</span></label>
+                <select name="pc_type" id="pc_type" required>
+                  <option value="">Choisir</option>
+                  <option value="PC-Bureau">PC Bureau</option>
+                  <option value="PC-Portable">PC Portable</option>
+                  <option value="MacBook">MacBook</option>
+                </select>
+                <span class="error-msg" id="pcp">Veuillez sélectionner votre type d'ordinateur.</span>
+              </div>
+              <div class="form-group">
+                <label for="os">Système d’exploitation <span class="required">*</span></label>
+                <select name="os" id="os" required>
+                  <option value="">Choisir</option>
+                  <option value="Windows-10">Windows 10</option>
+                  <option value="Windows-11">Windows 11</option>
+                  <option value="macOS">macOS</option>
+                  <option value="Linux">Linux</option>
+                </select>
+                <span class="error-msg" id="osp">Veuillez sélectionner votre système d'exploitation.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ram">Mémoire RAM <span class="required">*</span></label>
+                <select name="ram" id="ram" required>
+                  <option value="">Choisir</option>
+                  <option value="4-GB">4 GB</option>
+                  <option value="8-GB">8 GB</option>
+                  <option value="16-GB">16 GB</option>
+                  <option value="32-GB-ou-plus">32 GB ou plus</option>
+                </select>
+                <span class="error-msg" id="ramp">Veuillez choisir votre mémoire RAM.</span>
+              </div>
+              <div class="form-group">
+                <label for="cpu">Processeur <span class="required">*</span></label>
+                <select name="cpu" id="cpu" required>
+                  <option value="">Choisir</option>
+                  <option value="Intel-Core-i3">Intel Core i3</option>
+                  <option value="Intel-Core-i5">Intel Core i5</option>
+                  <option value="Intel-Core-i7">Intel Core i7</option>
+                  <option value="AMD-Ryzen-3">AMD Ryzen 3</option>
+                  <option value="AMD-Ryzen-5">AMD Ryzen 5</option>
+                  <option value="AMD-Ryzen-7">AMD Ryzen 7</option>
+                </select>
+                <span class="error-msg" id="cpup">Veuillez choisir votre processeur.</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label-bold">Avez-vous un casque avec micro ? <span class="required">*</span></label>
+              <div class="radio-group">
+                <label class="radio-container">
+                  <input type="radio" value="Oui" name="headset" required>
+                  <span class="radio-checkmark"></span>
+                  Oui
+                </label>
+                <label class="radio-container">
+                  <input type="radio" value="Non" name="headset" required>
+                  <span class="radio-checkmark"></span>
+                  Non
+                </label>
+              </div>
+              <span class="error-msg" id="headp">Veuillez préciser si vous disposez d'un casque avec micro.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="internetType">Type de connexion Internet <span class="required">*</span></label>
+              <select name="internet_type" id="internetType" required>
+                <option value="">Choisir votre connexion</option>
+                <option value="fibre">Fibre Optique</option>
+                <option value="adsl">ADSL</option>
+                <option value="4g">4G</option>
+                <option value="5g">5G</option>
+                <option value="partage">Partage de connexion</option>
+              </select>
+              <span class="error-msg" id="intp">Veuillez sélectionner le type de connexion.</span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="internetOperator">Opérateur Internet <span class="required">*</span></label>
+                <select name="internet_operator" id="internetOperator" required>
+                  <option value="">Choisir l'opérateur</option>
+                  <option value="Maroc-Telecom">Maroc Telecom</option>
+                  <option value="Orange-Maroc">Orange Maroc</option>
+                  <option value="inwi">inwi</option>
+                </select>
+                <span class="error-msg" id="opp">Veuillez choisir votre opérateur Internet.</span>
+              </div>
+              <div class="form-group">
+                <label for="internetSpeed">Débit Internet <span class="required">*</span></label>
+                <select name="internet_speed" id="internetSpeed" required>
+                  <option value="">Choisir le débit</option>
+                  <option value="Moins-de-10-Mbps">Moins de 10 Mbps</option>
+                  <option value="10-20-Mbps">10 - 20 Mbps</option>
+                  <option value="20-50-Mbps">20 - 50 Mbps</option>
+                  <option value="50-100-Mbps">50 - 100 Mbps</option>
+                  <option value="+100-Mbps">+100 Mbps</option>
+                </select>
+                <span class="error-msg" id="speedp">Veuillez choisir votre débit Internet.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation Controls -->
+          <div class="form-navigation">
+            <button type="button" class="btn btn-prev" id="btnPrev" style="display: none;"><i class="fas fa-arrow-left"></i> Précédent</button>
+            <button type="button" class="btn btn-primary" id="btnNext">Suivant <i class="fas fa-arrow-right"></i></button>
+            <button type="submit" class="btn btn-coral" id="btnSubmit" style="display: none;"><i class="fas fa-rocket"></i> Commencer l'aventure</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success Screen -->
+      <div class="register-success" id="successScreen" style="display: none; text-align: center; animation: stepFadeIn 0.5s ease-in-out;">
+        <div class="success-icon" style="width: 80px; height: 80px; background: rgba(16, 185, 129, 0.1); color: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 2.5rem;">
+          <i class="fas fa-check"></i>
+        </div>
+        <h1 style="font-size: 1.8rem; margin-bottom: 12px; color: var(--text-dark);">C'est fait !</h1>
+        <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.6; margin-bottom: 28px;">Votre inscription a été envoyée avec succès. Notre équipe va étudier votre profil et vous contactera dans les plus brefs délais.</p>
+        <a href="index.html" class="btn btn-primary" style="justify-content: center; width: 100%;"><i class="fas fa-home"></i> Retour à l'accueil</a>
+      </div>
+
+      <a href="index.html" class="back-link">← Retour à l'accueil</a>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('registerForm');
+      const steps = document.querySelectorAll('.form-step');
+      const indicators = document.querySelectorAll('.step-indicator');
+      const stepLines = document.querySelectorAll('.step-line');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnSubmit = document.getElementById('btnSubmit');
+      const successScreen = document.getElementById('successScreen');
+      const registerCardContent = document.getElementById('registerCardContent');
+      const experienceSelect = document.getElementById('experienceSelect');
+      const experienceFields = document.getElementById('experienceFields');
+
+      let currentStep = 1;
+
+      // Toggle experience fields
+      experienceSelect.addEventListener('change', function() {
+        if (this.value === 'oui') {
+          experienceFields.style.display = 'block';
+        } else {
+          experienceFields.style.display = 'none';
+          clearExperienceFields();
+        }
+      });
+
+      function clearExperienceFields() {
+        document.getElementById('years').value = '1';
+        document.querySelectorAll('input[name="campagnes[]"]').forEach(cb => cb.checked = false);
+        document.querySelectorAll('input[name="domaine[]"]').forEach(cb => cb.checked = false);
+        document.getElementById('societe').value = '';
+        document.getElementById('description').value = '';
+      }
+
+      // Helper: show validation error
+      function showError(id, show) {
+        const errorEl = document.getElementById(id);
+        if (!errorEl) return;
+        errorEl.style.display = show ? 'block' : 'none';
+        const group = errorEl.closest('.form-group');
+        if (group) {
+          if (show) {
+            group.classList.add('has-error');
+          } else {
+            group.classList.remove('has-error');
+          }
+        }
+      }
+
+      // Live validation on input
+      form.querySelectorAll('input, select, textarea').forEach(input => {
+        const triggerEvent = input.type === 'checkbox' || input.type === 'radio' || input.tagName === 'SELECT' ? 'change' : 'input';
+        input.addEventListener(triggerEvent, () => {
+          const group = input.closest('.form-group');
+          if (group) {
+            const errorEl = group.querySelector('.error-msg');
+            if (errorEl) {
+              if (input.type === 'radio') {
+                const radioName = input.name;
+                const checked = form.querySelector(`input[name="${radioName}"]:checked`);
+                if (checked) showError(errorEl.id, false);
+              } else if (input.value.trim() !== '') {
+                if (input.type === 'email') {
+                  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                  if (emailRegex.test(input.value)) {
+                    showError(errorEl.id, false);
+                  }
+                } else {
+                  showError(errorEl.id, false);
+                }
+              }
+            }
+          }
+        });
+      });
+
+      // Validate Step 1
+      function validateStep1() {
+        let isValid = true;
+        
+        // Prenom
+        const p = document.getElementById('p');
+        if (!p.value.trim()) {
+          showError('pp', true);
+          isValid = false;
+        } else {
+          showError('pp', false);
+        }
+
+        // Nom
+        const n = document.getElementById('n');
+        if (!n.value.trim()) {
+          showError('np', true);
+          isValid = false;
+        } else {
+          showError('np', false);
+        }
+
+        // Phone
+        const t = document.getElementById('t');
+        if (!t.value.trim()) {
+          showError('tp', true);
+          isValid = false;
+        } else {
+          showError('tp', false);
+        }
+
+        // Email
+        const e = document.getElementById('e');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!e.value.trim() || !emailRegex.test(e.value)) {
+          showError('ep', true);
+          isValid = false;
+        } else {
+          showError('ep', false);
+        }
+
+        // Adresse
+        const a = document.getElementById('a');
+        if (!a.value.trim()) {
+          showError('ap', true);
+          isValid = false;
+        } else {
+          showError('ap', false);
+        }
+
+        // Code postal
+        const pss = document.getElementById('pss');
+        if (!pss.value.trim()) {
+          showError('psp', true);
+          isValid = false;
+        } else {
+          showError('psp', false);
+        }
+
+        // Ville
+        const v = document.getElementById('v');
+        if (!v.value.trim()) {
+          showError('vp', true);
+          isValid = false;
+        } else {
+          showError('vp', false);
+        }
+
+        return isValid;
+      }
+
+      // Validate Step 2
+      function validateStep2() {
+        let isValid = true;
+        
+        if (!experienceSelect.value) {
+          showError('expp', true);
+          isValid = false;
+        } else {
+          showError('expp', false);
+        }
+
+        return isValid;
+      }
+
+      // Validate Step 3
+      function validateStep3() {
+        let isValid = true;
+
+        // PC Type
+        const pc_type = document.getElementById('pc_type');
+        if (!pc_type.value) {
+          showError('pcp', true);
+          isValid = false;
+        } else {
+          showError('pcp', false);
+        }
+
+        // OS
+        const os = document.getElementById('os');
+        if (!os.value) {
+          showError('osp', true);
+          isValid = false;
+        } else {
+          showError('osp', false);
+        }
+
+        // RAM
+        const ram = document.getElementById('ram');
+        if (!ram.value) {
+          showError('ramp', true);
+          isValid = false;
+        } else {
+          showError('ramp', false);
+        }
+
+        // CPU
+        const cpu = document.getElementById('cpu');
+        if (!cpu.value) {
+          showError('cpup', true);
+          isValid = false;
+        } else {
+          showError('cpup', false);
+        }
+
+        // Headset
+        const headsetRadios = document.querySelectorAll('input[name="headset"]');
+        let headsetChecked = false;
+        headsetRadios.forEach(radio => {
+          if (radio.checked) headsetChecked = true;
+        });
+        if (!headsetChecked) {
+          showError('headp', true);
+          isValid = false;
+        } else {
+          showError('headp', false);
+        }
+
+        // Internet Type
+        const internetType = document.getElementById('internetType');
+        if (!internetType.value) {
+          showError('intp', true);
+          isValid = false;
+        } else {
+          showError('intp', false);
+        }
+
+        // Internet Operator
+        const internetOperator = document.getElementById('internetOperator');
+        if (!internetOperator.value) {
+          showError('opp', true);
+          isValid = false;
+        } else {
+          showError('opp', false);
+        }
+
+        // Internet Speed
+        const internetSpeed = document.getElementById('internetSpeed');
+        if (!internetSpeed.value) {
+          showError('speedp', true);
+          isValid = false;
+        } else {
+          showError('speedp', false);
+        }
+
+        return isValid;
+      }
+
+      function updateStepsUI() {
+        // Show/hide steps
+        steps.forEach((step, idx) => {
+          if (idx + 1 === currentStep) {
+            step.classList.add('active');
+          } else {
+            step.classList.remove('active');
+          }
+        });
+
+        // Update indicators
+        indicators.forEach((indicator, idx) => {
+          const stepNum = idx + 1;
+          if (stepNum === currentStep) {
+            indicator.classList.add('active');
+            indicator.classList.remove('completed');
+          } else if (stepNum < currentStep) {
+            indicator.classList.add('completed');
+            indicator.classList.remove('active');
+          } else {
+            indicator.classList.remove('active', 'completed');
+          }
+        });
+
+        // Update connection lines
+        stepLines.forEach((line, idx) => {
+          const stepNum = idx + 1;
+          if (stepNum < currentStep) {
+            line.classList.add('completed');
+            line.classList.remove('active');
+          } else if (stepNum === currentStep) {
+            line.classList.add('active');
+            line.classList.remove('completed');
+          } else {
+            line.classList.remove('active', 'completed');
+          }
+        });
+
+        // Update navigation buttons
+        if (currentStep === 1) {
+          btnPrev.style.display = 'none';
+          btnNext.style.display = 'block';
+          btnSubmit.style.display = 'none';
+        } else if (currentStep === 2) {
+          btnPrev.style.display = 'block';
+          btnNext.style.display = 'block';
+          btnSubmit.style.display = 'none';
+        } else if (currentStep === 3) {
+          btnPrev.style.display = 'block';
+          btnNext.style.display = 'none';
+          btnSubmit.style.display = 'block';
+        }
+      }
+
+      // Navigation handlers
+      btnNext.addEventListener('click', (e) => {
+        e.preventDefault();
+        let canProceed = false;
+
+        if (currentStep === 1) {
+          canProceed = validateStep1();
+        } else if (currentStep === 2) {
+          canProceed = validateStep2();
+        }
+
+        if (canProceed) {
+          currentStep++;
+          updateStepsUI();
+          window.scrollTo({ top: form.offsetTop - 120, behavior: 'smooth' });
+        } else {
+          showToast('Veuillez remplir correctement les champs obligatoires.', 'error');
+          const firstError = form.querySelector('.has-error');
+          if (firstError) {
+            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      });
+
+      btnPrev.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (currentStep > 1) {
+          currentStep--;
+          updateStepsUI();
+          window.scrollTo({ top: form.offsetTop - 120, behavior: 'smooth' });
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (currentStep !== 3) return;
+
+        if (validateStep3()) {
+          btnSubmit.disabled = true;
+          btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+
+          // Simulate submission
+          setTimeout(() => {
+            showToast('Votre inscription a été envoyée avec succès !', 'success');
+            registerCardContent.style.display = 'none';
+            successScreen.style.display = 'block';
+            window.scrollTo({ top: successScreen.offsetTop - 140, behavior: 'smooth' });
+          }, 1200);
+        } else {
+          showToast('Veuillez remplir correctement les champs obligatoires.', 'error');
+          const firstError = form.querySelector('.has-error');
+          if (firstError) {
+            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      });
+
+      // Theme toggle logic
+      const themeToggle = document.getElementById('themeToggle');
+      const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+
+      function updateToggleIcon(theme) {
+        const icon = themeToggle.querySelector('i');
+        if (theme === 'dark') {
+          icon.className = 'fas fa-sun';
+        } else {
+          icon.className = 'fas fa-moon';
+        }
+      }
+
+      const currentTheme = document.documentElement.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      updateToggleIcon(currentTheme);
+
+      themeToggle.addEventListener('click', () => {
+        let theme = document.documentElement.getAttribute('data-theme');
+        if (!theme) {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        
+        const newTheme = theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        if (metaColorScheme) metaColorScheme.content = newTheme;
+        updateToggleIcon(newTheme);
+        showToast(`Mode ${newTheme === 'dark' ? 'sombre' : 'clair'} activé !`, 'info');
+      });
+
+      /* --- Toast Notification System --- */
+      const toastContainer = document.getElementById('toastContainer');
+      function showToast(message, type = 'info') {
+        if (!toastContainer) return;
+        
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        
+        let iconClass = 'fa-info-circle';
+        if (type === 'success') iconClass = 'fa-check-circle';
+        if (type === 'error') iconClass = 'fa-exclamation-circle';
+        
+        toast.innerHTML = `
+          <i class="fas ${iconClass}"></i>
+          <span>${message}</span>
+        `;
+        
+        toastContainer.appendChild(toast);
+        
+        setTimeout(() => {
+          toast.classList.add('show');
+        }, 10);
+        
+        setTimeout(() => {
+          toast.classList.remove('show');
+          toast.addEventListener('transitionend', () => {
+            toast.remove();
+          });
+        }, 4000);
+      }
+
+      // Initialize
+      updateStepsUI();
+    });
+  </script>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+</body>
+</html>

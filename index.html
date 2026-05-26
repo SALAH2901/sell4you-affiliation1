@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    {
+      const theme = localStorage.getItem('theme');
+      if (theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+        if (metaColorScheme) metaColorScheme.content = theme;
+      }
+    }
+  </script>
+  <title>Sell4You – Plateforme d'Affiliation pour Freelances</title>
+  <meta name="description"
+    content="Rejoignez Sell4You, la première plateforme d'affiliation pour les professionnels de la relation client au Maroc. Formation continue, leads qualifiés et rémunération attractive.">
+  <meta name="keywords" content="affiliation, freelance, relation client, télévente, Maroc, Sell4You, B2B, B2C">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sell4You – Plateforme d'Affiliation Freelance">
+  <meta property="og:description"
+    content="Rejoignez la première plateforme d'affiliation pour les professionnels de la relation client. Formation continue et flux de leads qualifiés inclus.">
+  <meta property="og:image" content="logo.png">
+  <meta property="og:url" content="https://sell4you-affiliation.ma">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Favicon -->
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="logo.png">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Loader -->
+  <div class="loader-wrap" aria-hidden="true">
+    <img src="logo.png" alt="Chargement Sell4You" width="80" height="80">
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Navigation mobile">
+    <a href="#accueil">Accueil</a>
+    <a href="#services">Services</a>
+    <a href="#avantages">Avantages</a>
+    <a href="#temoignages">Témoignages</a>
+    <a href="#contact">Contact</a>
+    <a href="register.html" class="btn btn-coral" style="margin-top:12px;">Inscription</a>
+  </nav>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="#accueil" class="header-logo" aria-label="Sell4You Accueil">
+        <img src="logo.png" alt="Sell4You Logo" width="160" height="50">
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#accueil" class="active">Accueil</a>
+        <a href="#services">Services</a>
+        <a href="#avantages">Avantages</a>
+        <a href="#temoignages">Témoignages</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="register.html" class="btn btn-coral">Inscription</a>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">
+        <i class="fas fa-moon"></i>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero Section (Original 3-column layout with images) -->
+    <section class="hero section" id="accueil">
+      <div class="container">
+        <div class="hero-img-left">
+          <img src="img/freelance_liberte.png" alt="Freelance en télétravail" class="hero-img" width="280" height="320">
+        </div>
+        <div class="hero-content">
+          <h1>L'excellence des centres de contact, la liberté du freelancing en plus.</h1>
+          <p>Rejoignez la première plateforme d'affiliation pour les professionnels de la relation client. Formation
+            continue et flux de leads qualifiés inclus.</p>
+          <div class="hero-buttons">
+            <a href="register.html" class="btn btn-coral"><i class="fas fa-rocket"></i> Découvrir l'opportunité</a>
+          </div>
+        </div>
+        <div class="hero-img-right">
+          <img src="img/freelance_maman_liberte.png" alt="Freelance maman en télétravail" class="hero-img" width="280"
+            height="320">
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats section" id="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card reveal">
+            <div class="stat-number" data-count="20" data-suffix="">0</div>
+            <div class="stat-label">Freelances Actifs</div>
+            <div class="stat-desc">+10 000 heures de production</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-number" data-count="30000" data-suffix="">0</div>
+            <div class="stat-label">Actes Confirmés</div>
+            <div class="stat-desc">Missions B2B & B2C réussies</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-number" data-count="5" data-suffix="">0</div>
+            <div class="stat-label">Partenaires</div>
+            <div class="stat-desc">Donneurs d'ordres Grands Comptes</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-number" data-count="98" data-suffix="%">0</div>
+            <div class="stat-label">Satisfaction</div>
+            <div class="stat-desc">100% Télétravail & Coworking</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services section" id="services">
+      <div class="container">
+        <h2 class="section-title reveal">Nos Services</h2>
+        <div class="services-intro reveal">
+          Remplir notre formulaire d'inscription ne prend que 2 minutes, mais c'est le premier pas pour libérer votre
+          potentiel de freelance. En postulant aujourd'hui, vous validez votre profil pour accéder instantanément à
+          notre infrastructure : des campagnes exclusives, un flux constant de leads qualifiés, des outils CRM de pointe
+          et un accompagnement d'experts. Ne cherchez plus les clients, nous vous apportons les opportunités.
+        </div>
+
+        <!-- Side-by-side Content: Image + Text Cards -->
+        <div class="services-content-wrap">
+          <!-- Left Column: Infographic Image -->
+          <div class="services-image-column reveal">
+            <img src="pyramide_services_b2b_b2c.png" alt="Pyramide des Services Sell4You" class="services-pyramid-img" width="550" height="460">
+          </div>
+
+          <!-- Right Column: Text description cards -->
+          <div class="services-cards-column">
+            <!-- Card 1: B2B & B2C -->
+            <div class="service-card reveal">
+              <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+              <div class="card-info">
+                <h3>Deux secteurs (B2B & B2C)</h3>
+                <p>Une approche sur-mesure couvrant à la fois les marchés entreprises (B2B) et particuliers (B2C) avec des méthodologies adaptées à chaque cible pour maximiser votre impact.</p>
+              </div>
+            </div>
+
+            <!-- Card 2: Métiers Clés -->
+            <div class="service-card reveal">
+              <div class="card-icon"><i class="fas fa-briefcase"></i></div>
+              <div class="card-info">
+                <h3>Métiers de Performance</h3>
+                <p>Des rôles essentiels pour valoriser vos compétences :</p>
+                <ul class="card-list">
+                  <li><i class="fas fa-chart-line"></i> <span><strong>Sales</strong> – Développer vos opportunités</span></li>
+                  <li><i class="fas fa-calendar-check"></i> <span><strong>Prise de RDV</strong> – Qualifier & planifier</span></li>
+                  <li><i class="fas fa-check-circle"></i> <span><strong>Confirmation</strong> – Sécuriser vos engagements</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Card 3: Expertises Secteurs -->
+            <div class="service-card reveal">
+              <div class="card-icon"><i class="fas fa-globe"></i></div>
+              <div class="card-info">
+                <h3>Expertises Sectorielles</h3>
+                <p>Une maîtrise sectorielle diversifiée sur des marchés porteurs :</p>
+                <div class="card-list-tags">
+                  <span class="tag"><i class="fas fa-broadcast-tower"></i> Télécom</span>
+                  <span class="tag"><i class="fas fa-bolt"></i> Énergie</span>
+                  <span class="tag"><i class="fas fa-shield-halved"></i> Assurance</span>
+                  <span class="tag"><i class="fas fa-concierge-bell"></i> Services</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="services-cta reveal">
+          <a href="register.html" class="btn btn-primary"><i class="fas fa-user-plus"></i> Commencer l'aventure</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Onboarding Roadmap (Comment ça marche) -->
+    <section class="roadmap section" id="roadmap">
+      <div class="container">
+        <h2 class="section-title reveal">Comment ça marche ?</h2>
+        <p class="section-subtitle reveal">Rejoignez notre réseau en 4 étapes simples et commencez à générer des revenus depuis chez vous.</p>
+        
+        <div class="roadmap-grid">
+          <!-- Étape 1 -->
+          <div class="roadmap-card reveal">
+            <div class="step-num-badge">1</div>
+            <h3>Inscription en ligne</h3>
+            <p>Remplissez notre formulaire d'inscription rapide en 3 étapes pour nous présenter votre profil et votre équipement.</p>
+          </div>
+
+          <!-- Étape 2 -->
+          <div class="roadmap-card reveal">
+            <div class="step-num-badge">2</div>
+            <h3>Entretien de validation</h3>
+            <p>Notre équipe examine vos informations et vous recontacte pour un court entretien afin de valider vos compétences.</p>
+          </div>
+
+          <!-- Étape 3 -->
+          <div class="roadmap-card reveal">
+            <div class="step-num-badge">3</div>
+            <h3>Formation & Accès CRM</h3>
+            <p>Bénéficiez de sessions de formation gratuites et recevez vos identifiants pour nos outils CRM et campagnes exclusives.</p>
+          </div>
+
+          <!-- Étape 4 -->
+          <div class="roadmap-card reveal">
+            <div class="step-num-badge">4</div>
+            <h3>Production & Gains</h3>
+            <p>Démarrez vos appels, suivez vos ventes en temps réel, et recevez vos commissions sécurisées chaque mois.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Earnings Simulator -->
+    <section class="simulator section" id="simulateur">
+      <div class="container">
+        <h2 class="section-title reveal">Jusqu'à 20 000 DHS / mois</h2>
+        <p class="section-subtitle reveal">Une rémunération attractive et non plafonnée : gagnez jusqu'à 200 DHS par
+          vente validée.</p>
+
+        <div class="simulator-wrap reveal">
+          <h2>Simulez vos revenus</h2>
+          <p class="sim-subtitle">Déplacez le curseur pour estimer votre rémunération mensuelle.</p>
+
+          <div class="slider-container">
+            <div class="slider-label">
+              <span>Ventes par jour</span>
+              <span class="slider-value" id="sliderValue">5</span>
+            </div>
+            <input type="range" id="salesSlider" min="0" max="30" value="5" step="1"
+              aria-label="Nombre de ventes par jour">
+          </div>
+
+          <div class="sim-result-box">
+            <div class="sim-result" id="simResult" aria-live="polite">21 000 DHS</div>
+          </div>
+          <div class="sim-result-label">Estimation mensuelle (DHS / mois)</div>
+
+          <p class="sim-disclaimer">* Estimation non contractuelle. Ce simulateur est basé sur des projections de
+            performances constatées (200 DHS par vente × 21 jours ouvrés). Les résultats peuvent varier en fonction des
+            compétences individuelles et du taux de conversion réel de chaque campagne.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advantages -->
+    <section class="advantages section" id="avantages">
+      <div class="container">
+        <h2 class="section-title reveal">Avantages</h2>
+        <p class="section-subtitle reveal">Tout ce dont vous avez besoin pour réussir en freelance.</p>
+
+        <div class="advantages-grid">
+          <div class="adv-card reveal">
+            <div class="card-icon"><i class="fas fa-puzzle-piece"></i></div>
+            <h3>Technologie & CRM de pointe</h3>
+            <p>Vous ne démarrez pas de zéro. Nous mettons à votre disposition les meilleurs outils du marché (CRM
+              synchronisés, outils de télévente avancés) pour performer dès le premier jour.</p>
+          </div>
+          <div class="adv-card reveal">
+            <div class="card-icon"><i class="fas fa-shield-halved"></i></div>
+            <h3>Paiements sécurisés & garantis</h3>
+            <p>Fini la course après les factures. Sell4You sécurise vos revenus avec un modèle d'affiliation transparent
+              et des cycles de paiement réguliers.</p>
+          </div>
+          <div class="adv-card reveal">
+            <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>Montée en compétences</h3>
+            <p>Un accès exclusif à des modules de formation pour affûter vos techniques de vente et maîtriser les
+              nouveaux outils de la relation client.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials section" id="temoignages">
+      <div class="container">
+        <h2 class="section-title reveal">Ce que disent nos affiliés</h2>
+        <p class="section-subtitle reveal">Découvrez les retours d'expérience de nos top affiliés.</p>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card reveal">
+            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p>"Grâce à Sell4You, j'ai quitté mon centre d'appel traditionnel et je gagne maintenant 30% de plus en
+              travaillant depuis chez moi. Les outils sont top et le support est réactif."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">YA</div>
+              <div>
+                <div class="testimonial-name">Yassine A.</div>
+                <div class="testimonial-role">Affilié depuis 2024 · Télévente B2C</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card reveal">
+            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p>"La flexibilité est incroyable. En tant que maman, je peux gérer mon emploi du temps tout en ayant un
+              revenu stable. Les formations m'ont permis d'améliorer mes compétences rapidement."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">SB</div>
+              <div>
+                <div class="testimonial-name">Sara B.</div>
+                <div class="testimonial-role">Affiliée depuis 2023 · Service Client</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card reveal">
+            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            </div>
+            <p>"Ce qui m'a convaincu, c'est la transparence des paiements et la qualité des leads. En 6 mois, j'ai
+              atteint un revenu mensuel que je n'espérais pas avant 2 ans."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">KM</div>
+              <div>
+                <div class="testimonial-name">Karim M.</div>
+                <div class="testimonial-role">Affilié depuis 2024 · Prospection B2B</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <h2 class="section-title reveal">Contactez-nous</h2>
+        <p class="section-subtitle reveal">Une question ? Remplissez le formulaire ou contactez-nous directement.</p>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <h3>Nos coordonnées</h3>
+            <p>N'hésitez pas à nous écrire ou nous appeler. Notre équipe vous répondra dans les plus brefs délais.</p>
+            <div class="contact-detail">
+              <i class="fas fa-envelope"></i>
+              <span>contacts@sell4you.ma</span>
+            </div>
+            <div class="contact-detail">
+              <i class="fas fa-phone"></i>
+              <span>05355-31417</span>
+            </div>
+            <div class="contact-detail">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>3ème étage, Safia Business Center, n°1 Rue Kifa, Meknès 50000</span>
+            </div>
+          </div>
+
+          <form class="contact-form contact-form-card reveal" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="contactName">Nom complet</label>
+              <input type="text" id="contactName" name="name" placeholder="Votre nom" required>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" name="email" placeholder="votre@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="contactSubject">Sujet</label>
+              <input type="text" id="contactSubject" name="subject" placeholder="Sujet de votre message">
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" placeholder="Écrivez votre message ici..."
+                required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Envoyer le message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section class="faq section" id="faq">
+      <div class="container">
+        <h2 class="section-title reveal">Foire Aux Questions (FAQ)</h2>
+        <p class="section-subtitle reveal">Retrouvez ici les réponses aux questions les plus fréquemment posées par nos affiliés.</p>
+        
+        <div class="faq-list">
+          <!-- Question 1 -->
+          <div class="faq-item reveal">
+            <button class="faq-trigger">
+              <h3>Comment suis-je rémunéré et quels sont les délais de paiement ?</h3>
+              <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-content-inner">
+                <p>Vos commissions sont calculées en fonction du nombre de ventes validées sur les campagnes. Les paiements sont effectués de manière sécurisée chaque mois, par virement bancaire, après validation des rapports d'appels par les donneurs d'ordres.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="faq-item reveal">
+            <button class="faq-trigger">
+              <h3>Est-ce que je peux travailler depuis n'importe où au Maroc ?</h3>
+              <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-content-inner">
+                <p>Oui, absolument. Sell4You est une plateforme conçue pour le télétravail à 100%. Vous pouvez travailler de chez vous ou depuis un espace de coworking, tant que vous disposez d'un matériel adapté et d'une connexion Internet stable et rapide.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="faq-item reveal">
+            <button class="faq-trigger">
+              <h3>Quelle est la configuration matérielle minimale requise ?</h3>
+              <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-content-inner">
+                <p>Vous devez posséder un ordinateur (PC de Bureau ou PC Portable) équipé de Windows 10/11 ou macOS, avec au minimum 8 Go de RAM, un processeur Intel i5 (ou équivalent AMD Ryzen), un casque audio USB avec micro réducteur de bruit, et une connexion Internet stable (Fibre Optique recommandée ou ADSL haut débit).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="faq-item reveal">
+            <button class="faq-trigger">
+              <h3>Proposez-vous des formations sur les outils CRM et les campagnes ?</h3>
+              <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-content-inner">
+                <p>Oui. Avant de débuter sur toute nouvelle campagne, nous vous offrons une formation complète en ligne couvrant les techniques de vente, l'utilisation de nos outils CRM et de téléphonie, ainsi que les spécificités de la campagne choisie.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 5 -->
+          <div class="faq-item reveal">
+            <button class="faq-trigger">
+              <h3>Quels types de campagnes sont disponibles sur la plateforme ?</h3>
+              <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-content-inner">
+                <p>Nous proposons une grande variété de campagnes en B2B et B2C dans des secteurs porteurs comme l'énergie (télévente, prise de RDV), les télécoms (Orange, etc.), les assurances, la mutuelle, ainsi que le CPF.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map -->
+    <section class="map-section" id="localisation">
+      <div class="container">
+        <h2 class="section-title reveal">Notre Localisation</h2>
+        <div class="map-container reveal">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3311.4!2d-5.5473!3d33.8935!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda044c5547ef8e5%3A0x7f5b2e0fac6db0a2!2sSafia%20Business%20Center!5e0!3m2!1sfr!2sma!4v1700000000000"
+            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Localisation Sell4You"></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="logo.png" alt="Sell4You" width="140" height="40">
+          <p>La première plateforme d'affiliation pour les professionnels de la relation client au Maroc.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#avantages">Avantages</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Ressources</h4>
+          <ul>
+            <li><a href="register.html">Inscription</a></li>
+            <li><a href="#simulateur">Simulateur</a></li>
+            <li><a href="#temoignages">Témoignages</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Légal</h4>
+          <ul>
+            <li><a href="mentions-legales.html">Mentions Légales</a></li>
+            <li><a href="politique-confidentialite.html">Politique de Confidentialité</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Sell4You. Tous droits réservés.</p>
+        <div class="footer-social">
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i
+              class="fab fa-facebook-f"></i></a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i
+              class="fab fa-linkedin-in"></i></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i
+              class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/212535531417" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+              class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button -->
+  <button class="back-to-top" id="backToTop" aria-label="Retour en haut de la page">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+</html>
